@@ -1,0 +1,28 @@
+<!-- Navigation Bar -->
+ {% load static %}
+<nav class="navbar">
+    <div class="navbar-container">
+        <a href="{% url 'home' %}" class="navbar-logo-link">
+            <div class="navbar-logo">
+                <img src="{% static 'sat/img/logo.png' %}" alt="Logo" height="40">
+                <span class="logo-icon">⚡</span>
+                <span>SATEST</span>
+            </div>
+        </a>
+
+        <div class="navbar-menu">
+            {% if user.is_authenticated %}
+                <a href="{% url 'home' %}" class="nav-link {% if request.path == '/' %}active{% endif %}">Home</a>
+                <a href="{% url 'dashboard' %}" class="nav-link {% if request.path == '/dashboard/' %}active{% endif %}">Dashboard</a>
+                <a href="{% url 'tests' %}" class="nav-link {% if request.path == '/tests/' %}active{% endif %}">Tests</a>
+                <a href="{% url 'profile' %}" class="nav-link {% if request.path == '/profile/' %}active{% endif %}">Profile</a>
+                <a href="{% url 'logout' %}" class="nav-link">Sign Out</a>
+            {% else %}
+                <a href="{% url 'home' %}" class="nav-link {% if request.path == '/' %}active{% endif %}">Home</a>
+                <a href="{% url 'login' %}" class="nav-link {% if request.path == '/login/' %}active{% endif %}">Sign In</a>
+                <a href="{% url 'register_step1' %}" class="nav-link {% if request.path == '/signup/' %}active{% endif %}">Sign Up</a>
+            {% endif %}
+        </div>
+
+    </div>
+</nav>

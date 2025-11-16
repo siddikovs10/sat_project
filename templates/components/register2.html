@@ -1,0 +1,27 @@
+<!-- Main Container -->
+<main class="main-container">
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="page-header" style="text-align: center; margin: 40px 0;">
+                <h1 style="margin-bottom: 10px;">Verify Email</h1>
+                <p class="auth-subtitle">A verification code was sent to your email.</p>
+            </div>
+            <form id="registerForm2" class="auth-form" method="post" action="">
+                {% csrf_token %}
+                
+                <div class="form-group">
+                    <label for="verificationCode">Verification Code</label>
+                    <input type="text" id="verificationCode" name="code" placeholder="Verify Code" maxlength="6" required>
+                    <small class="form-hint">Check your email for the 6-digit code</small>
+                </div>
+                
+                <button type="submit" class="auth-button">Verify Code</button>
+                
+                <p class="auth-footer" style="margin-top: 20px;">
+                    Didn't receive the code? 
+                    <a href="{% url 'resend_code' %}">Resend</a>
+                </p>
+            </form>
+        </div>
+    </div>
+</main>

@@ -1,0 +1,76 @@
+<!-- Main Container -->
+<main class="main-container">
+    <div class="results-container">
+        <div class="page-header" style="text-align: center; margin: 40px 0;">
+            <h1 style="margin-bottom: 10px;">Your Test Results</h1>
+        </div>
+        {% if result %}
+            <div class="single-result-card">
+                <h2 style="text-align: center;">{{ result.test.name }}</h2>
+
+                <div class="score-display">
+                    <div class="score-circle">
+                        <span class="score-number">{{ result.score|floatformat:0 }}%</span>
+                    </div>
+
+                    <p class="score-label">
+                        {% if result.score >= 85 %}
+                            Outstanding Performance
+                        {% elif result.score >= 70 %}
+                            Good Job
+                        {% elif result.score >= 50 %}
+                            Average
+                        {% else %}
+                            Needs Improvement
+                        {% endif %}
+                    </p>
+                </div>
+
+                <div class="results-grid">
+                    <div class="result-card">
+                        <span class="result-label">Correct</span>
+                        <span class="result-value" style="color:#10b981;">
+                            {{ result.correct_answers }}
+                        </span>
+                    </div>
+
+                    <div class="result-card">
+                        <span class="result-label">Wrong</span>
+                        <span class="result-value" style="color:#ef4444;">
+                            {{ result.wrong_answers }}
+                        </span>
+                    </div>
+
+                    <div class="result-card">
+                        <span class="result-label">Total Questions</span>
+                        <span class="result-value">
+                            {{ result.correct_answers|add:result.wrong_answers }}
+                        </span>
+                    </div>
+
+                    <div class="result-card">
+                        <span class="result-label">Time Used</span>
+                        <span class="result-value">
+                            {% if result.duration_used %}
+                                {{ result.duration_used }} min {{ result.duration_used }} sec
+                            {% else %}
+                                -
+                            {% endif %}
+                        </span>
+                    </div>
+                </div>
+
+                <div class="results-actions">
+                    <button class="secondary-button" 
+                            onclick="window.location.href='{% url 'test-detail' result.test.id %}';">
+                        View Test
+                    </button>
+                </div>
+
+                <hr class="separator-line">
+            </div>
+        {% else %}
+            <p>You haven't completed any tests yet.</p>
+        {% endif %}
+    </div>
+</main>

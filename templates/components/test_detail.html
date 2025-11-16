@@ -1,0 +1,40 @@
+<!-- Main Container -->
+<main class="main-container">
+    <div class="test-detail-container">
+        <button class="back-button" onclick="window.history.back();">← Back</button>
+        
+        <div class="test-detail-card">
+            <h1>{{ test.name }}</h1>
+            
+            <div class="detail-grid">
+                <div class="detail-item">
+                    <span class="label">Description</span>
+                    <p>{{ test.description }}</p>
+                </div>
+                
+                <div class="detail-row">
+                    <div class="detail-item">
+                        <span class="label">Questions</span>
+                        <span class="value">{{ test.question_count }}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">Time Limit</span>
+                        <span class="value">{{ test.duration_minutes }} min</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">Difficulty</span>
+                        <span class="value">{{ test.get_difficulty_display }}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">Category</span>
+                        <span class="value">{{ test.get_visibility_display }}</span>
+                    </div>
+                </div>
+            </div>
+            
+            <form method="get" action="{% url 'start_test' test.id %}">
+                <button type="submit" class="primary-button" style="margin-top: 30px;">Start Test</button>
+            </form>
+        </div>
+    </div>
+</main>

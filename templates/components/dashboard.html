@@ -1,0 +1,50 @@
+<main class="main-container">
+    <div class="page-header" style="text-align: center; margin: 40px 0;">
+        <h1 style="margin-bottom: 10px;">Your Dashboard</h1>
+        <p>Track your learning progress and achievements</p>
+    </div>
+    
+    <section class="content-section">
+        <!-- Stat Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-content">
+                    <span class="stat-label">Tests Solved</span>
+                    <span class="stat-value">{{ total_tests }}</span>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">🎯</div>
+                <div class="stat-content">
+                    <span class="stat-label">Accuracy</span>
+                    <span class="stat-value">{{ avg_accuracy }}%</span>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">⭐</div>
+                <div class="stat-content">
+                    <span class="stat-label">Points</span>
+                    <span class="stat-value">{{ total_points }}</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Recent Activity -->
+        <div class="activity-section">
+            <h2>Recent Activity</h2>
+            <div class="activity-list">
+                {% for result in user_results %}
+                <div class="activity-item">
+                    <span class="activity-time">{{ result.completed_at|date:"M d, H:i" }}</span>
+                    <span class="activity-text">{{ result.test.name }} - {{ result.score }}%</span>
+                </div>
+                {% empty %}
+                <p>No recent activity.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+</main>

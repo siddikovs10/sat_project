@@ -1,0 +1,109 @@
+<style>
+/* Container styling */
+.test-process-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Timer styling */
+.test-timer {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* Each question */
+.question-item {
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+/* Question image */
+.question-image img {
+    width: 300px; /* Kichikroq rasmlar */
+    height: 400px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+/* Answers container */
+.answers-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px; /* Javoblar orasiga bo‘shliq */
+    margin-top: 10px;
+}
+
+/* Individual answer */
+.answer-button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.answer-button:hover {
+}
+
+/* Radio input styling */
+.answer-button input[type="radio"] {
+}
+</style>
+
+
+<main class="main-container">
+    <div class="test-process-container">
+        
+        <form method="post" action="{% url 'result' test.id %}">
+            {% csrf_token %}
+
+            <!-- Timer display -->
+            <div class="test-timer">
+                <span id="timerDisplay" data-seconds="{{ duration_seconds }}"></span>
+            </div>
+
+            <!-- Hidden input to track time used -->
+            <input type="hidden" name="duration" id="durationInput" value="{{ duration_seconds }}">
+
+            <!-- Questions here... -->
+            {% for question in questions %}
+                <div class="question-item" data-question-id="{{ question.id }}">
+                    {% if question.question_picture %}
+                    <div class="question-image">
+                        <img src="{{ question.question_picture.url }}" alt="Question">
+                    </div>
+                    {% endif %}
+                    <p><strong>Q{{ forloop.counter }}:</strong> {{ question.question_text }}</p>
+                    <div class="answers-container">
+                        <div class="answer-button">
+                            <input id="q{{ question.id }}_A" type="radio" name="answer_{{ question.id }}" value="A">
+                            <label for="q{{ question.id }}_A">A — {{ question.answer_a }}</label>
+                        </div>
+                        <div class="answer-button">
+                            <input id="q{{ question.id }}_B" type="radio" name="answer_{{ question.id }}" value="B">
+                            <label for="q{{ question.id }}_B">B — {{ question.answer_b }}</label>
+                        </div>
+                        <div class="answer-button">
+                            <input id="q{{ question.id }}_C" type="radio" name="answer_{{ question.id }}" value="C">
+                            <label for="q{{ question.id }}_C">C — {{ question.answer_c }}</label>
+                        </div>
+                        <div class="answer-button">
+                            <input id="q{{ question.id }}_D" type="radio" name="answer_{{ question.id }}" value="D">
+                            <label for="q{{ question.id }}_D">D — {{ question.answer_d }}</label>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="primary-button">Submit Test</button>
+        </form>
+
+    </div>
+</main>

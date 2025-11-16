@@ -1,0 +1,56 @@
+<!-- Main Container -->
+<main class="main-container">
+    <div class="page-header" style="text-align: center; margin: 40px 0;">
+        <h1 style="margin-bottom: 10px;">My Profile</h1>
+    </div>
+    
+    <section class="content-section">
+        <div class="profile-container">
+            <div class="profile-card">
+                
+                <form id="profileForm" class="profile-form" method="POST" enctype="multipart/form-data" action="{% url 'profile' %}">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <div class="profile-image" id="profileImageContainer">
+                            <img id="profileImagePreview" src="{{ user.profile_image.url }}" alt="Profile Picture" style="cursor:pointer;">
+                        </div>
+                        <input type="file" name="profile_image" id="profileImage" accept="image/*" style="display:none;">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="profileFirstName">First Name</label>
+                            <input type="text" name="first_name" id="profileFirstName" value="{{ user.first_name }}" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="profileLastName">Last Name</label>
+                            <input type="text" name="last_name" id="profileLastName" value="{{ user.last_name }}" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="profileUsername">Username</label>
+                        <input type="text" name="username" id="profileUsername" value="{{ user.username }}" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="profileEmail">Email</label>
+                        <input type="email" name="email" id="profileEmail" value="{{ user.email }}" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="profilePassword">Password</label>
+                        <input type="password" name="password" id="profilePassword" placeholder="••••••••">
+                    </div>
+
+                    {% comment %} <div class="form-group">
+                        <label for="profileImage">Profile Picture</label>
+                        <input type="file" name="profile_image" id="profileImage" accept="image/*">
+                    </div> {% endcomment %}
+                    
+                    <button type="submit" class="primary-button">Update Profile</button>
+                </form>
+            </div>
+        </div>
+    </section>
+</main>

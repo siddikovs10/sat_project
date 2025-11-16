@@ -1,0 +1,18 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+    <meta charset="UTF-8">
+    <title>
+        SATEST - {% block title %}{% endblock title %}
+    </title>
+    <link rel="icon" href="{% static 'sat/img/logo.png' %}" type="image/png">
+    <link rel="stylesheet" href="{% static 'sat/css/style.css' %}">
+</head>
+<body>
+    {% block content %}
+    {% endblock content %}
+
+    <script src="{% static 'sat/js/script.js' %}"></script>
+</body>
+</html>

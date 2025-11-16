@@ -1,0 +1,206 @@
+
+
+
+<main class="main-container">
+
+    <!-- CSRF token for JS fetch -->
+    <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf_token }}">
+
+    <div class="page-header" style="text-align: center; margin: 40px 0;">
+        <h1 style="margin-bottom: 10px;">Tests</h1>
+        <p>Choose from a variety of tests to challenge yourself</p>
+    </div>
+        
+    <section class="content-section">
+        <div class="tabs">
+            <button class="tab-button active" data-tab="all-tests">All Tests</button>
+            <button class="tab-button" data-tab="public-tests">Public Tests</button>
+            <button class="tab-button" data-tab="private-tests">Private Tests</button>
+        </div>
+
+        <!-- All Tests Tab -->
+        <div id="all-tests" class="tab-content active">
+            <div class="tests-grid">
+                {% for test in tests %}
+                    {% if test.visibility == "private" %}
+                    <div class="test-card private" data-test-id="{{ test.id }}" onclick="handlePrivateTestClick(this); return false;">
+                    {% else %}
+                    <div class="test-card" onclick="window.location.href='{% url 'test-detail' test.id %}'; return false;">
+                    {% endif %}
+                        <div class="test-header">
+                            <h3>{{ test.name }}</h3>
+                            <span class="test-tag {% if test.visibility == 'public' %}public-tag{% else %}private-tag{% endif %}">{{ test.visibility|capfirst }}</span>
+                        </div>
+                        <p>{{ test.description }}</p>
+                        <div class="test-meta">
+                            <span>{{ test.question_count }} Questions</span>
+                            <span>{{ test.difficulty|capfirst }}</span>
+                        </div>
+                    </div>
+                {% empty %}
+                    <p>No tests available.</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Public Tests Tab -->
+        <div id="public-tests" class="tab-content">
+            <div class="tests-grid">
+                {% for test in tests %}
+                    {% if test.visibility == "public" %}
+                    <div class="test-card" onclick="window.location.href='{% url 'test-detail' test.id %}'; return false;">
+                        <div class="test-header">
+                            <h3>{{ test.name }}</h3>
+                            <span class="test-tag public-tag">Public</span>
+                        </div>
+                        <p>{{ test.description }}</p>
+                        <div class="test-meta">
+                            <span>{{ test.question_count }} Questions</span>
+                            <span>{{ test.difficulty|capfirst }}</span>
+                        </div>
+                    </div>
+                    {% endif %}
+                {% empty %}
+                    <p>No public tests available.</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Private Tests Tab -->
+        <div id="private-tests" class="tab-content">
+            <div class="tests-grid">
+                {% for test in tests %}
+                    {% if test.visibility == "private" %}
+                    <div class="test-card private" data-test-id="{{ test.id }}" onclick="handlePrivateTestClick(this); return false;">
+                        <div class="test-header">
+                            <h3>{{ test.name }}</h3>
+                            <span class="test-tag private-tag">Private</span>
+                        </div>
+                        <p>{{ test.description }}</p>
+                        <div class="test-meta">
+                            <span>{{ test.question_count }} Questions</span>
+                            <span>{{ test.difficulty|capfirst }}</span>
+                        </div>
+                    </div>
+                    {% endif %}
+                {% empty %}
+                    <p>No private tests available.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    
+    <!-- Password Modal -->
+    <div id="passwordModal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Protected Test</h2>
+            <p>This test is password protected. Please enter the password.</p>
+            <input type="password" id="testPassword" placeholder="Enter test password" class="form-input">
+            <div class="modal-buttons">
+                <button class="primary-button" onclick="verifyTestPassword()">Verify</button>
+                <button class="secondary-button" onclick="closePasswordModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script>
+// =========================================
+// Global UI State
+// =========================================
+const state = {
+    currentQuestionIndex: 0,
+    timerInterval: null,
+    timeRemaining: 180,
+    currentPrivateTestId: null
+};
+
+// =========================================
+// MAIN INITIALIZER
+// =========================================
+document.addEventListener('DOMContentLoaded', () => {
+    setupTabs();
+    setupModalClose();
+});
+
+// =========================================
+// TABS
+// =========================================
+function setupTabs() {
+    const buttons = document.querySelectorAll('.tab-button');
+    buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            buttons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const tabName = btn.getAttribute('data-tab');
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+
+            const tab = document.getElementById(tabName);
+            if (tab) tab.classList.add('active');
+        });
+    });
+}
+
+// =========================================
+// PRIVATE TEST MODAL
+// =========================================
+function handlePrivateTestClick(element) {
+    state.currentPrivateTestId = element.dataset.testId;
+    openPasswordModal();
+}
+
+function openPasswordModal() {
+    const modal = document.getElementById('passwordModal');
+    if (modal) modal.classList.remove('hidden');
+}
+
+function closePasswordModal() {
+    const modal = document.getElementById('passwordModal');
+    if (modal) modal.classList.add('hidden');
+
+    const input = document.getElementById('testPassword');
+    if (input) input.value = '';
+}
+
+function setupModalClose() {
+    window.addEventListener('click', (e) => {
+        const modal = document.getElementById('passwordModal');
+        if (modal && e.target === modal) closePasswordModal();
+    });
+}
+
+function verifyTestPassword() {
+    const passwordInput = document.getElementById('testPassword');
+    if (!passwordInput || !state.currentPrivateTestId) return;
+
+    const password = passwordInput.value;
+    if (!password) {
+        alert("Please enter the password.");
+        return;
+    }
+
+    fetch(`/tests/${state.currentPrivateTestId}/verify-password/`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+        },
+        body: JSON.stringify({ password: password })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            window.location.href = data.redirect_url;
+        } else {
+            alert("Incorrect password.");
+        }
+    })
+    .catch(err => {
+        console.error(err);
+        alert("Error verifying password.");
+    });
+}
+</script>
+
+

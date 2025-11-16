@@ -1,0 +1,55 @@
+<!-- Main Container -->
+<main class="main-container">
+    <div class="auth-container">
+        <div class="auth-card">
+            
+            <div class="page-header" style="text-align: center; margin: 40px 0;">
+                <h1 style="margin-bottom: 10px;">Welcome Back</h1>
+                <p class="auth-subtitle">Login to your SATEST account</p>
+            </div>
+            
+            <form id="loginForm" method="POST" action="{% url 'login' %}" class="auth-form">
+                {% csrf_token %}
+
+                <!-- Xatoliklar -->
+                {% if form.errors %}
+                    <div class="form-errors">
+                        {% for field, errors in form.errors.items %}
+                            {% for error in errors %}
+                                <p class="error-text">{{ error }}</p>
+                            {% endfor %}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <div class="form-group">
+                    <label for="id_username">Username</label>
+                    <input 
+                        type="text" 
+                        id="id_username" 
+                        name="username"
+                        placeholder="johndoe123"
+                        required
+                    >
+                </div>
+                
+                <div class="form-group">
+                    <label for="id_password">Password</label>
+                    <input 
+                        type="password" 
+                        id="id_password" 
+                        name="password"
+                        placeholder="••••••••"
+                        required
+                    >
+                </div>
+                
+                <button type="submit" class="auth-button">Login</button>
+            </form>
+            
+            <p class="auth-footer">
+                Don't have an account? <a href="register_step1">Register</a>
+            </p>
+        </div>
+    </div>
+</main>

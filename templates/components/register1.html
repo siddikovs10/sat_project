@@ -1,0 +1,54 @@
+<!-- Main Container -->
+<main class="main-container">
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="page-header" style="text-align: center; margin: 40px 0;">
+                <h1 style="margin-bottom: 10px;">Create Account</h1>
+                <p class="auth-subtitle">Join SATEST and start your learning journey</p>
+            </div>
+            <form id="registerForm1" class="auth-form" method="post" action="">
+                {% csrf_token %}
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">First Name</label>
+                        <input type="text" id="firstName" name="first_name" placeholder="John" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lastName">Last Name</label>
+                        <input type="text" id="lastName" name="last_name" placeholder="Doe" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" placeholder="johndoe123" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password1" placeholder="••••••••" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Repeat Password</label>
+                        <input type="password" id="confirmPassword" name="password2" placeholder="••••••••" required>
+                    </div>
+                </div>
+                
+                <button type="submit" class="auth-button">Continue</button>
+            </form>
+            
+            <p class="auth-footer">
+                Already have an account? <a href="{% url 'login' %}">Login</a>
+            </p>
+        </div>
+    </div>
+</main>
